@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the Zenodo record when using these replication materials."
+title: "記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程"
+authors:
+  - family-names: dinastand
+    orcid: "https://orcid.org/0009-0008-5871-5451"
+version: "R4.2"
+doi: "10.5281/zenodo.23437304"
+repository-code: "https://github.com/daindain08-create/Symbolic-Strategy"
+url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/symbolic-strategic-dynamics/"
+preferred-citation:
+  type: report
+  title: "記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程"
+  authors:
+    - family-names: dinastand
+      orcid: "https://orcid.org/0009-0008-5871-5451"
+  year: 2026
+  publisher:
+    name: Zenodo
+  version: "R4.2"
+  doi: "10.5281/zenodo.23437304"
+  notes: Technical report

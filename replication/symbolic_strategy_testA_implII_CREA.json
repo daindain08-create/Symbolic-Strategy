@@ -1,0 +1,19 @@
+{
+  "test": "CREA implementation II (independent of SERA implementation I)",
+  "rng": "numpy.random.default_rng",
+  "seed": 0,
+  "N": 20000,
+  "payoff_generation": "4 values ~ U(-10,10), sorted S<P<R<T",
+  "lambda_delta": "U(0,0.999)",
+  "threshold_margin": 1e-09,
+  "failures": {
+    "strict_domination": 0,
+    "matrix_minimax": 0,
+    "boundary_agreement": 0,
+    "finite_derivative": 0,
+    "non_positive_slope": 0,
+    "inverse_formula": 0
+  },
+  "python": "3.13.16",
+  "numpy": "2.5.3"
+}

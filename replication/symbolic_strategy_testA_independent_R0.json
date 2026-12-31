@@ -1,0 +1,24 @@
+{
+  "test": "SERA independent implementation, not CREA reproduction",
+  "seed": 20261017,
+  "N": 20000,
+  "failures": {
+    "strict_domination": 0,
+    "matrix_minimax": 0,
+    "boundary_agreement": 0,
+    "finite_derivative": 0,
+    "inverse_formula": 0,
+    "endpoint_at_1": 0
+  },
+  "max_abs_finite_derivative_error": 2.431459478202669e-10,
+  "python": "3.13.5",
+  "rng": "random.Random (Mersenne Twister)",
+  "payoff_generation": "S ~ U(-3,3); P-S,R-P,T-R iid U(0.2,5)",
+  "tolerances": {
+    "matrix": 1e-10,
+    "threshold_margin": 1e-09,
+    "finite_derivative": 2e-07,
+    "inverse_formula": 2e-09,
+    "endpoint": 1e-12
+  }
+}
