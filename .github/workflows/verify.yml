@@ -2,105 +2,17 @@ name: Finite checks
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  import:
-    if: github.event.created && github.ref == 'refs/heads/main'
-    permissions:
-      contents: write
-    runs-on: ubuntu-24.04
-    outputs:
-      revision: ${{ steps.publish.outputs.revision }}
-    steps:
-      - uses: actions/checkout@v6
-      - id: publish
-        name: Import pinned public archive and tag the source snapshot
-        run: |
-          set -euo pipefail
-          test ! -e replication
-          echo '85ce99059228cb9adc48a781b2706fafb5ef62390c7a3b2c9ec84e5df7366e67  Symbolic-Test-A.zip' > ARCHIVE.sha256
-          for url in 'https://ihatov-research-lab.skillfulpecan32.chatgpt.site/downloads/Symbolic-Test-A.zip'; do
-            if curl -fsSL --retry 2 --max-time 60 "$url" -o Symbolic-Test-A.zip && sha256sum -c ARCHIVE.sha256; then break; fi
-          done
-          sha256sum -c ARCHIVE.sha256
-          unzip -q Symbolic-Test-A.zip -d replication
-          cat > README.md <<'DOC'
-          # 記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程
-          
-          [![Finite checks](https://github.com/daindain08-create/Symbolic-Strategy/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/daindain08-create/Symbolic-Strategy/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23437304.svg)](https://doi.org/10.5281/zenodo.23437304)
-          
-          [dinastand](https://orcid.org/0009-0008-5871-5451) · IHATOV RESEARCH LAB · [Research page / 論文・日本語資料](https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/symbolic-strategic-dynamics/)
-          
-          Test A runs two distinct samples of 20,000 cases each. This ZIP groups four unchanged Zenodo files. Only the temporary R0 copy redirects output. 2実装を別々に検算します。出力先の変更は一時コピーに限ります。
-          
-          ## Reproduce / 再現手順
-          
-          Linux · Bash · Python 3.12 · venv · NumPy 2.3.5. Run from the repository root.
-          
-              cd replication
-              tmp=$(mktemp -d)
-              python3 -m venv "$tmp/env"
-              source "$tmp/env/bin/activate"
-              python -m pip install numpy==2.3.5
-              sed 's|/mnt/data/|./|g' symbolic_strategy_testA_independent_R0.py > "$tmp/r0.py"
-              python symbolic_strategy_testA_implII_CREA.py > "$tmp/crea.txt"
-              cd "$tmp"
-              cat crea.txt
-              python r0.py
-              python -c 'import re,json; d=json.load(open("symbolic_strategy_testA_independent_R0.json")); assert d["N"]==20000 and list(d["failures"].values())==[0]*6; assert re.findall(r": (\d+)","".join(open("crea.txt").readlines()[:6]))==["20000"]+["0"]*6'
-          
-          [Scope and original instructions](replication/) · [Archive](Symbolic-Test-A.zip) · [SHA-256](ARCHIVE.sha256)
-          
-          The checks reproduce finite computations. General claims depend on the arguments in the paper. 有限範囲の検算です。一般の場合の証明は論文を参照してください。
-          
-          ## Citation and reuse / 引用と利用条件
-          
-          dinastand (2026). *記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程*. R4.2, Zenodo. https://doi.org/10.5281/zenodo.23437304
-          
-          See the [Zenodo record](https://doi.org/10.5281/zenodo.23437304) and original notices for terms. 原資料の利用条件を参照してください。
-          DOC
-          cat > CITATION.cff <<'CFF'
-          cff-version: 1.2.0
-          message: "Please cite the Zenodo record when using these replication materials."
-          title: "記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程"
-          authors:
-            - family-names: dinastand
-              orcid: "https://orcid.org/0009-0008-5871-5451"
-          version: "R4.2"
-          doi: "10.5281/zenodo.23437304"
-          repository-code: "https://github.com/daindain08-create/Symbolic-Strategy"
-          url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/symbolic-strategic-dynamics/"
-          preferred-citation:
-            type: report
-            title: "記号攻略論 — 比較のゼロ和投影と戦略的閉塞への再帰的過程"
-            authors:
-              - family-names: dinastand
-                orcid: "https://orcid.org/0009-0008-5871-5451"
-            year: 2026
-            publisher:
-              name: Zenodo
-            version: "R4.2"
-            doi: "10.5281/zenodo.23437304"
-            notes: Technical report
-          CFF
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f replication README.md CITATION.cff ARCHIVE.sha256 Symbolic-Test-A.zip
-          git commit -m 'Import R4.2 verification files from 10.5281/zenodo.23437304'
-          git tag R4.2
-          git push --atomic origin HEAD:main refs/tags/R4.2
-          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   replay:
-    needs: import
-    if: always() && (needs.import.result == 'success' || needs.import.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ needs.import.outputs.revision || github.sha }}
           persist-credentials: false
       - name: Match archive and expanded source files
         run: |
